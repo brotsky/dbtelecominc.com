@@ -1,0 +1,12 @@
+# Claude Code local settings
+.claude/settings.local.json
+
+# Vercel
+.vercel
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
