@@ -115,3 +115,28 @@
 .form-status.is-success{color:#2e7d32}.form-status.is-error{color:#c0392b}.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;border-bottom-color:transparent;transition:background .35s ease,backdrop-filter .35s ease,border-color .35s ease,box-shadow .35s ease}.site-header.is-stuck{background:rgba(9,10,11,.8);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:rgba(255,255,255,.09);box-shadow:0 12px 40px rgba(0,0,0,.38)}
 @media (prefers-reduced-motion:no-preference){.button{transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s,box-shadow .2s,filter .2s}.button:active{transform:translateY(0) scale(.975)}.button-gold:active{box-shadow:0 6px 18px #c6a46a33}.wordmark-db{transition:background .3s ease,color .3s ease,transform .3s ease,box-shadow .3s ease;animation:dbtDbIn .7s cubic-bezier(.2,.7,.2,1) both}.wordmark:hover .wordmark-db,.wordmark:focus-visible .wordmark-db{background:var(--champagne);color:#11100e;box-shadow:0 6px 18px #c6a46a55}.wordmark:active .wordmark-db{transform:scale(.93)}@keyframes dbtDbIn{from{opacity:0;transform:translateY(-6px) scale(.84)}to{opacity:1;transform:none}}.brand-card img,.brand-card svg{transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s ease}.brand-card:hover img,.brand-card:hover svg{transform:scale(1.07)}.contact-form input,.contact-form select,.contact-form textarea{transition:border-color .2s,background .2s,box-shadow .25s}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{box-shadow:0 0 0 3px #c6a46a24}.desktop-nav a:active,.mobile-nav-panel a:active,.text-link:active,.contact-links a:active{opacity:.65}.form-status{transition:color .3s ease}.form-status.dbt-pop{animation:dbtPop .45s cubic-bezier(.2,.7,.2,1)}@keyframes dbtPop{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}.btn-spinner{display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border:2px solid #11100e3d;border-top-color:#11100e;border-radius:50%;animation:dbtSpin .6s linear infinite}@keyframes dbtSpin{to{transform:rotate(360deg)}}.dbt-reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.dbt-reveal.is-in{opacity:1;transform:none}}
 .brand-card img,.brand-card svg{width:min(100%,158px);max-height:58px;object-fit:contain}
+/* --- Project type selector (Radix Select) ---------------------------------
+   The native <select> handed its dropdown to the OS, so on Windows in dark
+   mode the option list rendered with system colours the site can't reach —
+   ivory text on a white popup. Radix renders the listbox itself, so every
+   colour below is ours on every platform. */
+.contact-form .form-field{display:grid;gap:10px}
+.contact-form .form-field>span{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:10px;font-weight:650}
+.field-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:52px;padding:0 14px;font:inherit;font-size:15px;text-align:left;color:var(--ivory);background:#f5f0e70a;border:1px solid #f5f0e738;border-radius:0;cursor:pointer;outline:none;transition:border-color .2s,background .2s,box-shadow .25s}
+.field-select-trigger:hover{background:#f5f0e712;border-color:#f5f0e759}
+.field-select-trigger:focus-visible,.field-select-trigger[data-state=open]{border-color:var(--champagne);background:#f5f0e712;box-shadow:0 0 0 3px #c6a46a24}
+.field-select-trigger[data-placeholder]{color:var(--muted)}
+.field-select-icon{display:flex;color:var(--champagne);transition:transform .2s,color .2s}
+.field-select-icon svg{display:block;width:12px;height:8px}
+.field-select-trigger[data-state=open] .field-select-icon{color:var(--champagne-light);transform:rotate(180deg)}
+.field-select-content{z-index:200;min-width:var(--radix-select-trigger-width);max-height:var(--radix-select-content-available-height);color:var(--ivory);background:#111210;border:1px solid #c6a46a4d;box-shadow:0 26px 60px #000000a6;overflow:hidden;animation:dbtSelectIn .16s cubic-bezier(.2,.7,.2,1)}
+.field-select-viewport{padding:6px}
+.field-select-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;font-size:15px;line-height:1.3;color:#f5f0e7db;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;transition:background .14s,color .14s}
+.field-select-item[data-highlighted]{background:#c6a46a24;color:#fff}
+.field-select-item[data-state=checked]{color:var(--champagne-light)}
+.field-select-indicator{display:flex;color:var(--champagne)}
+.field-select-indicator svg{display:block;width:12px;height:10px}
+.field-select-scroll{display:flex;align-items:center;justify-content:center;height:22px;color:var(--champagne);background:#111210;cursor:default}
+.field-select-scroll svg{display:block;width:12px;height:8px}
+.field-select-scroll[data-side=up] svg{transform:rotate(180deg)}
+@keyframes dbtSelectIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
